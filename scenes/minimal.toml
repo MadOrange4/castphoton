@@ -1,0 +1,54 @@
+# minimal.toml — Quick test scene, renders in seconds.
+
+[render]
+width = 400
+height = 225
+samples = 10
+max_depth = 10
+
+[camera]
+look_from = [0.0, 1.0, 5.0]
+look_at   = [0.0, 0.5, 0.0]
+vfov       = 50.0
+aperture   = 0.0
+
+[background]
+top    = [0.5, 0.7, 1.0]
+bottom = [1.0, 1.0, 1.0]
+
+[[planes]]
+point  = [0.0, 0.0, 0.0]
+normal = [0.0, 1.0, 0.0]
+[planes.material]
+type = "lambertian"
+[planes.material.texture]
+type  = "checker"
+even  = [0.9, 0.9, 0.9]
+odd   = [0.3, 0.3, 0.3]
+scale = 10.0
+
+[[spheres]]
+center = [0.0, 0.5, 0.0]
+radius = 0.5
+[spheres.material]
+type = "lambertian"
+[spheres.material.texture]
+type  = "solid"
+color = [0.8, 0.3, 0.3]
+
+[[spheres]]
+center = [-1.2, 0.5, 0.0]
+radius = 0.5
+[spheres.material]
+type = "dielectric"
+ior  = 1.5
+
+[[spheres]]
+center = [1.2, 0.5, 0.0]
+radius = 0.5
+[spheres.material]
+type = "metal"
+fuzz = 0.05
+[spheres.material.texture]
+type  = "solid"
+color = [0.8, 0.8, 0.85]

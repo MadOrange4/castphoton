@@ -1,0 +1,118 @@
+# showcase.toml — The flagship scene: glass, metal, matte, and emissive spheres
+# on a checkerboard ground plane with depth of field.
+
+[render]
+width = 1200
+height = 800
+samples = 200
+max_depth = 50
+
+[camera]
+look_from = [13.0, 2.0, 3.0]
+look_at   = [0.0, 0.0, 0.0]
+vfov       = 20.0
+aperture   = 0.1
+focus_dist = 10.0
+
+[background]
+top    = [0.5, 0.7, 1.0]
+bottom = [1.0, 1.0, 1.0]
+
+# ── Ground plane ────────────────────────────────────────────────────────
+
+[[planes]]
+point  = [0.0, 0.0, 0.0]
+normal = [0.0, 1.0, 0.0]
+[planes.material]
+type = "lambertian"
+[planes.material.texture]
+type  = "checker"
+even  = [0.9, 0.9, 0.9]
+odd   = [0.2, 0.2, 0.2]
+scale = 10.0
+
+# ── Hero spheres ────────────────────────────────────────────────────────
+
+# Large glass sphere (center)
+[[spheres]]
+center = [0.0, 1.0, 0.0]
+radius = 1.0
+[spheres.material]
+type = "dielectric"
+ior  = 1.5
+
+# Large metal sphere (left)
+[[spheres]]
+center = [-4.0, 1.0, 0.0]
+radius = 1.0
+[spheres.material]
+type = "metal"
+fuzz = 0.0
+[spheres.material.texture]
+type  = "solid"
+color = [0.7, 0.6, 0.5]
+
+# Large matte sphere (right)
+[[spheres]]
+center = [4.0, 1.0, 0.0]
+radius = 1.0
+[spheres.material]
+type = "lambertian"
+[spheres.material.texture]
+type  = "solid"
+color = [0.4, 0.2, 0.1]
+
+# ── Smaller accent spheres ──────────────────────────────────────────────
+
+[[spheres]]
+center = [-1.5, 0.3, 1.5]
+radius = 0.3
+[spheres.material]
+type = "metal"
+fuzz = 0.1
+[spheres.material.texture]
+type  = "solid"
+color = [0.9, 0.4, 0.3]
+
+[[spheres]]
+center = [1.5, 0.3, 1.8]
+radius = 0.3
+[spheres.material]
+type = "dielectric"
+ior  = 1.5
+
+[[spheres]]
+center = [2.5, 0.2, -1.0]
+radius = 0.2
+[spheres.material]
+type = "lambertian"
+[spheres.material.texture]
+type  = "solid"
+color = [0.1, 0.2, 0.9]
+
+[[spheres]]
+center = [-2.5, 0.25, -1.5]
+radius = 0.25
+[spheres.material]
+type = "metal"
+fuzz = 0.3
+[spheres.material.texture]
+type  = "solid"
+color = [0.95, 0.85, 0.3]
+
+[[spheres]]
+center = [0.5, 0.15, 2.5]
+radius = 0.15
+[spheres.material]
+type = "emissive"
+color     = [1.0, 0.7, 0.3]
+intensity = 5.0
+
+[[spheres]]
+center = [-0.8, 0.2, -2.0]
+radius = 0.2
+[spheres.material]
+type = "lambertian"
+[spheres.material.texture]
+type  = "solid"
+color = [0.1, 0.8, 0.4]

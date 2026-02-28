@@ -1,0 +1,101 @@
+# cornell_box.toml — An approximation of the classic Cornell Box using spheres.
+# Large spheres simulate walls (inverted normals via huge radius),
+# plus emissive sphere as ceiling light.
+
+[render]
+width = 600
+height = 600
+samples = 300
+max_depth = 50
+
+[camera]
+look_from = [278.0, 278.0, -800.0]
+look_at   = [278.0, 278.0, 0.0]
+vfov       = 40.0
+aperture   = 0.0
+
+[background]
+top    = [0.0, 0.0, 0.0]
+bottom = [0.0, 0.0, 0.0]
+
+# ── Walls (giant spheres) ───────────────────────────────────────────────
+
+# Floor
+[[planes]]
+point  = [278.0, 0.0, 278.0]
+normal = [0.0, 1.0, 0.0]
+[planes.material]
+type = "lambertian"
+[planes.material.texture]
+type  = "solid"
+color = [0.73, 0.73, 0.73]
+
+# Ceiling
+[[planes]]
+point  = [278.0, 555.0, 278.0]
+normal = [0.0, -1.0, 0.0]
+[planes.material]
+type = "lambertian"
+[planes.material.texture]
+type  = "solid"
+color = [0.73, 0.73, 0.73]
+
+# Back wall
+[[planes]]
+point  = [278.0, 278.0, 555.0]
+normal = [0.0, 0.0, -1.0]
+[planes.material]
+type = "lambertian"
+[planes.material.texture]
+type  = "solid"
+color = [0.73, 0.73, 0.73]
+
+# Left wall (red)
+[[planes]]
+point  = [0.0, 278.0, 278.0]
+normal = [1.0, 0.0, 0.0]
+[planes.material]
+type = "lambertian"
+[planes.material.texture]
+type  = "solid"
+color = [0.65, 0.05, 0.05]
+
+# Right wall (green)
+[[planes]]
+point  = [555.0, 278.0, 278.0]
+normal = [-1.0, 0.0, 0.0]
+[planes.material]
+type = "lambertian"
+[planes.material.texture]
+type  = "solid"
+color = [0.12, 0.45, 0.15]
+
+# ── Objects ────────────────────────────────────────────────────────────
+
+# Ceiling light (emissive sphere)
+[[spheres]]
+center = [278.0, 548.0, 279.5]
+radius = 60.0
+[spheres.material]
+type      = "emissive"
+color     = [1.0, 0.95, 0.85]
+intensity = 15.0
+
+# Metal sphere
+[[spheres]]
+center = [185.0, 82.5, 168.0]
+radius = 82.5
+[spheres.material]
+type = "metal"
+fuzz = 0.0
+[spheres.material.texture]
+type  = "solid"
+color = [0.9, 0.9, 0.9]
+
+# Glass sphere
+[[spheres]]
+center = [370.0, 82.5, 350.0]
+radius = 82.5
+[spheres.material]
+type = "dielectric"
+ior  = 1.5

@@ -1,0 +1,24 @@
+[package]
+name = "castphoton"
+version = "0.1.0"
+edition = "2021"
+description = "A high-performance photorealistic ray tracer written in Rust"
+license = "MIT"
+repository = "https://github.com/MadOrange4/castphoton"
+keywords = ["raytracing", "graphics", "rendering", "3d", "pathtracing"]
+categories = ["graphics", "rendering"]
+
+[dependencies]
+image = "0.25"
+rayon = "1.10"
+serde = { version = "1.0", features = ["derive"] }
+toml = "0.8"
+clap = { version = "4.5", features = ["derive"] }
+indicatif = "0.17"
+rand = "0.8"
+anyhow = "1.0"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
